@@ -184,7 +184,7 @@ class ImuReaderThread(QThread):
                     for i, kind in enumerate(extra_order):
                         x, y, z = values[i * 3:i * 3 + 3]
                         if kind == "gyro":
-                            self.gyro_updated.emit(x, y, z)
+                            self.gyro_updated.emit(x, -y, z)
                         elif kind == "accel":
                             self.linear_accel_updated.emit(x, y, z)
 
